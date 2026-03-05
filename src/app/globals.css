@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+
+@theme {
+    /* Phosphor green terminal palette */
+    --color-bg: #030803;
+    --color-bg-card: #060e06;
+    --color-bg-elevated: #0d180d;
+    --color-border: #1a2a1a;
+    --color-border-bright: #2d422d;
+
+    /* Main accent: phosphor green; secondary: amber */
+    --color-neon-green: #4af626;
+    --color-neon-cyan: #44cc55;
+    --color-neon-magenta: #cc8800;
+    --color-neon-orange: #cc5500;
+    --color-neon-red: #cc2222;
+    --color-neon-yellow: #aaaa00;
+
+    --color-text-primary: #c0cfb4;
+    --color-text-secondary: #b6c1ad;
+    --color-text-dim: #a0ac9e;
+
+    --color-score-perfect: #4af626;
+    --color-score-good: #88cc44;
+    --color-score-ok: #aaaa00;
+    --color-score-bad: #cc5500;
+    --color-score-miss: #cc2222;
+
+    --font-mono:
+        'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo,
+        Consolas, 'Liberation Mono', monospace;
+
+    --shadow-neon-green: 0 0 4px rgba(74, 246, 38, 0.3);
+    --shadow-neon-cyan: 0 0 4px rgba(68, 204, 85, 0.3);
+    --shadow-neon-magenta: 0 0 4px rgba(204, 136, 0, 0.3);
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('/fonts/JetBrainsMono-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('/fonts/JetBrainsMono-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* Base */
+body {
+    background: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+}
+
+/* CRT scanline overlay — subtle, retro */
+.crt-overlay {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: repeating-linear-gradient(
+        0deg,
+        transparent,
+        transparent 2px,
+        rgba(0, 0, 0, 0.06) 2px,
+        rgba(0, 0, 0, 0.06) 4px
+    );
+}
+
+/* Glow pulse — toned down */
+@keyframes glow-pulse {
+    0%,
+    100% {
+        text-shadow: 0 0 4px currentColor;
+    }
+    50% {
+        text-shadow:
+            0 0 8px currentColor,
+            0 0 16px currentColor;
+    }
+}
+
+.glow-pulse {
+    animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+    width: 4px;
+}
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--color-border-bright);
+}
+
+/* Selection */
+::selection {
+    background: rgba(68, 204, 85, 0.2);
+    color: var(--color-neon-cyan);
+}

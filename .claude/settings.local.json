@@ -1,0 +1,13 @@
+{
+    "permissions": {
+        "allow": [
+            "WebSearch",
+            "WebFetch(domain:tonejs.github.io)",
+            "WebFetch(domain:github.com)",
+            "WebFetch(domain:talbernard.com)",
+            "WebFetch(domain:medium.com)",
+            "WebFetch(domain:visualalchemist.in)",
+            "WebFetch(domain:webmidijs.org)"
+        ]
+    }
+}
